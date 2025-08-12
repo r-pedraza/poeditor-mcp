@@ -191,3 +191,66 @@ To update to a newer version:
    ```bash
    python setup.py
    ```
+
+## MCP Client Configuration
+
+After installation, you need to configure your MCP client to use the POEditor server.
+
+### Claude Desktop Configuration
+
+Add the following to your Claude Desktop configuration file:
+
+**macOS/Linux**: `~/.claude_desktop_config.json`  
+**Windows**: `%APPDATA%\Claude\claude_desktop_config.json`
+
+```json
+{
+  "mcpServers": {
+    "poeditor": {
+      "command": "python",
+      "args": ["-m", "mcp_poeditor"],
+      "cwd": "/absolute/path/to/your/poeditor-mcp",
+      "env": {
+        "POEDITOR_API_TOKEN": "your_poeditor_token_here"
+      }
+    }
+  }
+}
+```
+
+### Visual Studio Code Configuration
+
+Add the following to your VS Code settings:
+
+**Workspace Settings**: Create or edit `.vscode/settings.json` in your workspace:
+
+```json
+{
+  "mcp.servers": {
+    "poeditor": {
+      "command": "python",
+      "args": ["-m", "mcp_poeditor"],
+      "cwd": "/absolute/path/to/your/poeditor-mcp",
+      "env": {
+        "POEDITOR_API_TOKEN": "your_poeditor_token_here"
+      }
+    }
+  }
+}
+```
+
+**User Settings**: Alternatively, add to your global VS Code settings via `Cmd/Ctrl + ,` → Open Settings JSON.
+
+### Configuration Templates
+
+Use the provided example files as templates:
+
+- `claude_desktop_config_example.json` - For Claude Desktop
+- `vscode_settings_example.json` - For Visual Studio Code
+
+### Important Notes
+
+1. **Replace paths**: Update `/absolute/path/to/your/poeditor-mcp` with your actual installation path
+2. **API Token**: Replace `your_poeditor_token_here` with your actual POEditor API token
+3. **Restart clients**: Restart your MCP client after configuration changes
+4. **Verify setup**: Use the test commands to verify everything works correctly

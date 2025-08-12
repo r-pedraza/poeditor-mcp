@@ -1,0 +1,12 @@
+{
+  "mcp.servers": {
+    "poeditor": {
+      "command": "python",
+      "args": ["-m", "mcp_poeditor"],
+      "cwd": "/path/to/your/poeditor-mcp",
+      "env": {
+        "POEDITOR_API_TOKEN": "your_poeditor_token_here"
+      }
+    }
+  }
+}

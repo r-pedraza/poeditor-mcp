@@ -75,7 +75,61 @@ python control_center.py daily_report
 python control_center.py schedule start
 ```
 
-## 🛠️ **Available Tools**
+## � **MCP Client Configuration**
+
+Once installed, configure your MCP client to use the POEditor server:
+
+### **🎯 Claude Desktop**
+
+Add this configuration to your Claude Desktop config file:
+
+**macOS/Linux**: `~/.claude_desktop_config.json`  
+**Windows**: `%APPDATA%\Claude\claude_desktop_config.json`
+
+```json
+{
+  "mcpServers": {
+    "poeditor": {
+      "command": "python",
+      "args": ["-m", "mcp_poeditor"],
+      "cwd": "/path/to/your/poeditor-mcp",
+      "env": {
+        "POEDITOR_API_TOKEN": "your_poeditor_token_here"
+      }
+    }
+  }
+}
+```
+
+### **🔧 Visual Studio Code**
+
+Add this configuration to your VS Code settings:
+
+**File**: `.vscode/settings.json` (workspace) or user settings
+
+```json
+{
+  "mcp.servers": {
+    "poeditor": {
+      "command": "python",
+      "args": ["-m", "mcp_poeditor"],
+      "cwd": "/path/to/your/poeditor-mcp",
+      "env": {
+        "POEDITOR_API_TOKEN": "your_poeditor_token_here"
+      }
+    }
+  }
+}
+```
+
+### **📝 Configuration Notes**
+
+- Replace `/path/to/your/poeditor-mcp` with the actual path to your installation
+- Replace `your_poeditor_token_here` with your actual POEditor API token
+- Restart your MCP client after configuration
+- Use the provided example files: `claude_desktop_config_example.json` and `vscode_settings_example.json`
+
+## �🛠️ **Available Tools**
 
 The MCP server provides comprehensive POEditor management through these tool categories:
 
@@ -147,6 +201,9 @@ poeditor-mcp/
 ├── 📄 .env.template                 # Environment template
 ├── 📄 setup.py                      # Automatic setup script
 ├── 📄 test_connection.py            # Connection test utility
+├── 📄 claude_desktop_config_example.json # Claude Desktop config example
+├── 📄 vscode_settings_example.json # VS Code config example
+├── 📄 CONFIG_README.md             # Configuration guide
 │
 ├── 📁 mcp_poeditor/                # Core MCP package
 │   ├── 📄 __init__.py
