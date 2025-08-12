@@ -64,6 +64,12 @@ Edit your `.env` file and set these required values:
 ```env
 # POEditor API Configuration
 POEDITOR_API_TOKEN=your_actual_api_token_here
+
+# JIRA Integration (Optional)
+JIRA_BASE_URL=https://your-domain.atlassian.net
+JIRA_EMAIL=your-email@example.com
+JIRA_API_TOKEN=your_jira_api_token
+JIRA_PROJECT_KEY=POE
 ```
 
 ### Optional Settings
